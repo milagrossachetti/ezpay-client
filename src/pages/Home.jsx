@@ -11,7 +11,7 @@ const Home = () => {
                 <p className='mb-12 text-3xl font-light text-center text-gray-500'>Administra facturas, procesa pagos y gestiona tu empresa de forma segura con ezpay</p>
                 <div className='flex flex-row items-center justify-center space-x-4'>
                     <Link to='/sign-up' className='bg-purple-900 pl-5 pr-5 pb-2 pt-2 rounded-md text-white hover:bg-purple-700'>Comenzar Ahora</Link>
-                    <Link to='/sign-up' className='pl-5 pr-5 pb-2 pt-2 rounded-md border border-gray-300 shadow-xs hover:bg-gray-200'>Iniciar Sesión</Link>
+                    <Link to='/sign-in' className='pl-5 pr-5 pb-2 pt-2 rounded-md border border-gray-300 shadow-xs hover:bg-gray-200'>Iniciar Sesión</Link>
                 </div>
             </div>
         </>

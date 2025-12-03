@@ -7,7 +7,7 @@ const Header = () => {
 
     const handleClick = () => {
         navigate('/'); 
-      };
+    };
 
     return(
         <>
