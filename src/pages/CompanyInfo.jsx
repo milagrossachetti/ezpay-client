@@ -4,45 +4,68 @@ import Header from "../components/Header"
 import RegisterCompany from '../components/RegisterCompany.jsx'
 import CardCompany from "../components/CardCompany.jsx";
 import Invoice from "../components/Invoice.jsx";
+import { Outlet } from 'react-router-dom';
+import SearchInvoice from "../components/SearchInvoice.jsx";
 
 
 const CompanyInfo = () => {
-    const token = localStorage.getItem('token')
-    const decoded = jwtDecode(token);
-    const rol = decoded.roles;
-    const username = decoded.sub;
+    const token = localStorage.getItem('token');
+    let rol = null;
+    let username = null;
 
     const [datos, setDatos] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     const [refreshToggle, setRefreshToggle] = useState(0);
     const handleRegistrationSuccess = () => {
         setRefreshToggle(prev => prev + 1);
     };
+    if (token) {
+        try {
+            const decoded = jwtDecode(token);
+            rol = decoded.roles;
+            username = decoded.sub;
+        } catch (e) {
+            console.error("Error decodificando el token:", e);
+        }
+    }
 
+    // se debe actualizar también al iniciar sesión, ya que si ya tiene una empresa, se debe mostrar la misma
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await fetch(`http://localhost:8080/api/companies/getCompanyByUser/${username}`, {
-                    method: 'GET',
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Content-Type': 'application/json'
-                    }
-                }
-                );
-                if (!response.ok) {
-                    throw new Error(`Error en la solicitud: ${response.status} ${response.statusText}`);
-                } else {
-                    const json = await response.json();
-                    setDatos(json);
-                    console.log(json)
-                }
+        if (rol === "EMPRESA") {
+            console.log(rol)
+            const fetchData = async () => {
 
-            } catch (error) {
-                console.error('Error al obtener datos:', error);
-            }
-        };
-        fetchData();
+                setIsLoading(true);
+                try {
+                    const response = await fetch(`http://localhost:8080/api/companies/getCompanyByUser/${username}`, {
+                        method: 'GET',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    }
+                    );
+                    if (!response.ok) {
+                        throw new Error(`Error en la solicitud: ${response.status} ${response.statusText}`);
+                    } else {
+                        const json = await response.json();
+                        setDatos(json);
+                        console.log(json)
+                    }
+
+                } catch (error) {
+                    console.error('Error al obtener datos:', error);
+                } finally {
+                    setIsLoading(false);
+                }
+            };
+            fetchData();
+        } else {
+            setIsLoading(false); 
+            setDatos(null); 
+        }
+
     }, [refreshToggle]);
 
 
@@ -61,18 +84,21 @@ const CompanyInfo = () => {
                         <p className="text-gray-500 mt-2">Bienvenido, {datos.legalName}</p>
                     </div>
                     <CardCompany datos={datos} />
-                    <Invoice/>
-                    {/** módulo de facturas */}
+                    <Outlet />
                 </>
 
             }
 
             {rol === 'EMPLEADO' &&
-                <div className="mt-10 p-5 max-w-lg mx-auto bg-blue-50 border-l-4 border-blue-500 text-blue-700">
-                    <p className="font-bold">Panel de Empleado</p>
-                    <p>Aquí se mostrará la información y las opciones para el empleado.</p>
-                    {/** qué debe ir acá? */}
-                </div>
+                <>
+                    <div className="ml-40 mt-10">
+                        <p className="font-bold text-3xl text-gray-800">Panel del empleado</p>
+                        <p className="text-gray-500 mt-2">Bienvenido, {username}</p>
+                    </div>
+                    <SearchInvoice/>
+                    
+                </>
+
             }
         </>
     )

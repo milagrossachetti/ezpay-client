@@ -9,6 +9,8 @@ import SignIn from './pages/SignIn.jsx'
 import CompanyInfo from './pages/CompanyInfo.jsx'
 import RegisterCompany from './components/RegisterCompany.jsx'
 import FormInvoice from './components/FormInvoice.jsx'
+import Invoice from './components/Invoice.jsx'
+import Payment from './components/Payment.jsx'
 
 const routes = createBrowserRouter([
   {
@@ -34,13 +36,21 @@ const routes = createBrowserRouter([
       {
         path: 'companyform', 
         element: <RegisterCompany />,
+      },
+      {
+        index: true, 
+        element: <Invoice />,
+      },
+      {
+        path: 'register-invoice',
+        element: <FormInvoice/>
+      },
+      {
+        path: 'payment-invoice',
+        element: <Payment/>
       }
     ],
   },
-  {
-    path: '/register-invoice',
-    element: <FormInvoice/>
-  }
 ])
 
 createRoot(document.getElementById('root')).render(

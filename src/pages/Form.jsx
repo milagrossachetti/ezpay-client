@@ -42,7 +42,7 @@ const Form = () => {
 
     const handleCateogySelected = (category) => {
         setCategorySelected(category)
-        setValue('rol', category, { shouldValidate: true });
+        setValue('rol', category.toUpperCase(), { shouldValidate: true });
     }
 
     const {

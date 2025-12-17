@@ -10,25 +10,31 @@ const RegisterCompany = ({ onSuccess }) => {
 
 
     const token = localStorage.getItem('token')
+    // Define las categorías directamente en mayúsculas
     const categories = [
-        "Agua", "Alivio de Caja", "Cementerios Privados", "Clubes", "Compras en Internet E-Commerce",
-        "Comunicaciones Celulares", "Comunicaciones Línea Fija", "Comunicaciones Otros",
-        "Comunicaciones Prepagos Recarga", "Consejos y Colegios Profesionales", "Consumo Cliente Intermedio",
-        "Consumo Otros", "Consumo Prepagos", "Consumo Seguridad y Monitoreo", "Consumo Venta Directa",
-        "Consumo Viajes Estudiantes/Turismo", "Créditos Préstamos Personales", "Dedicado", "Desembolso",
-        "Electricidad", "Entidades de Bien Público Donación", "Extracción de Dinero", "Fintech Bancos Digitales",
-        "Gas", "Gestión de Deuda", "Home and Appliances", "Instituto de Enseñanza", "Medicina Prepaga",
-        "Mutuales", "No Definido", "Obras Sociales", "Planes de Vivienda", "Productores de Seguros",
-        "Seguros", "Sindicatos", "Tarjetas de Crédito", "Títulos de Capitalización", "Tributos Municipales",
-        "Tributos Nacionales y Provinciales", "TV Satelital/Cable"
+        "AGUA", "ALIVIO DE CAJA", "CEMENTERIOS PRIVADOS", "CLUBES", "COMPRAS EN INTERNET E-COMMERCE",
+        "COMUNICACIONES CELULARES", "COMUNICACIONES LÍNEA FIJA", "COMUNICACIONES OTROS",
+        "COMUNICACIONES PREPAGOS RECARGA", "CONSEJOS Y COLEGIOS PROFESIONALES", "CONSUMO CLIENTE INTERMEDIO",
+        "CONSUMO OTROS", "CONSUMO PREPAGOS", "CONSUMO SEGURIDAD Y MONITOREO", "CONSUMO VENTA DIRECTA",
+        "CONSUMO VIAJES ESTUDIANTES/TURISMO", "CRÉDITOS PRÉSTAMOS PERSONALES", "DEDICADO", "DESEMBOLSO",
+        "ELECTRICIDAD", "ENTIDADES DE BIEN PÚBLICO DONACIÓN", "EXTRACCIÓN DE DINERO", "FINTECH BANCOS DIGITALES",
+        "GAS", "GESTIÓN DE DEUDA", "HOME AND APPLIANCES", "INSTITUTO DE ENSEÑANZA", "MEDICINA PREPAGA",
+        "MUTUALES", "NO DEFINIDO", "OBRAS SOCIALES", "PLANES DE VIVIENDA", "PRODUCTORES DE SEGUROS",
+        "SEGUROS", "SINDICATOS", "TARJETAS DE CRÉDITO", "TÍTULOS DE CAPITALIZACIÓN", "TRIBUTOS MUNICIPALES",
+        "TRIBUTOS NACIONALES Y PROVINCIALES", "TV SATELITAL/CABLE"
     ]
 
     const [selectedCategory, setSelectedCategory] = useState(categories[0] || "");
-    
+
     const handleCategoryChange = (event) => {
         const value = event.target.value;
-        setSelectedCategory(value);
-        setValue('category', value, { shouldValidate: true }); 
+        console.log(value)
+        console.log(value.toUpperCase())
+        // Convierte el valor a mayúsculas
+        const upperCaseValue = value.toUpperCase();
+
+        setSelectedCategory(upperCaseValue);
+        setValue('category', upperCaseValue, { shouldValidate: true });
     };
 
     const provinces = [
@@ -71,7 +77,7 @@ const RegisterCompany = ({ onSuccess }) => {
                 .required('El CUIT es obligatorio'),
             monthlyInvoices: yup
                 .number()
-                .transform((value, originalValue) => (originalValue === '' ? undefined : value)) 
+                .transform((value, originalValue) => (originalValue === '' ? undefined : value))
                 .required('La cantidad de facturas mensuales es obligatoria')
                 .min(1, 'Debe ingresar al menos 1 factura')
                 .integer('Debe ser un número entero')
@@ -116,7 +122,7 @@ const RegisterCompany = ({ onSuccess }) => {
                 if (result.error) {
                     setServerError(result.error)
                 } else {
-                    onSuccess(); 
+                    onSuccess();
                     console.log('Registro exitoso.');
                 }
 
@@ -126,7 +132,7 @@ const RegisterCompany = ({ onSuccess }) => {
                 setServerError("Hubo un error al conectar con el servidor.");
             });
     };
-    
+
     useEffect(() => {
         setValue('category', selectedCategory);
         setValue('province', selectedProvince);
@@ -148,9 +154,9 @@ const RegisterCompany = ({ onSuccess }) => {
                                 <div className="flex flex-col">
                                     <label className="mb-2 font-medium text-gray-700">Categoría*</label>
                                     <select
-                                        value={selectedCategory} 
+                                        value={selectedCategory}
                                         onChange={handleCategoryChange}
-                                        {...register("category")} 
+                                        {...register("category")}
                                         className="border border-gray-300 p-3 rounded-lg focus:ring-purple-500 focus:border-purple-500 transition duration-150"
                                     >
                                         <option value="" disabled>Elige una categoría</option>
